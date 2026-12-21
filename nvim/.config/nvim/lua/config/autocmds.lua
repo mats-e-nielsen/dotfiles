@@ -6,3 +6,12 @@
 --
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+
+-- Format markdown on save even though global autoformat is disabled
+vim.api.nvim_create_autocmd("BufWritePre", {
+  group = vim.api.nvim_create_augroup("markdown_format_on_save", { clear = true }),
+  pattern = { "*.md", "*.markdown" },
+  callback = function(args)
+    require("conform").format({ bufnr = args.buf, timeout_ms = 3000, lsp_format = "fallback" })
+  end,
+})
