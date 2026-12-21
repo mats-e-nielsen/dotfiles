@@ -1,0 +1,12 @@
+onboarding = false
+
+[theme]
+name = "gruvbox"
+auto_switch = false
+
+# Sheep plugin: show running agents as a flock in a pasture popup
+[[keys.command]]
+key = "prefix+f"
+type = "shell"
+command = "herdr plugin pane open --plugin manie.sheep --entrypoint field"
+description = "open the pasture"
